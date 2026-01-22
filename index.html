@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chess Federation Website Comparison: &#x1F3F4;&#xE0067;&#xE0062;&#xE0077;&#xE006C;&#xE0073;&#xE007F; Wales vs 🇦🇱 Albania</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;500;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f1e7;
+        --ink: #1b1a15;
+        --muted: #5f5a50;
+        --card: #fff9ef;
+        --stroke: #e2d6c6;
+        --wcu: #d8572a;
+        --alt: #0f7f6d;
+        --accent: #f1b93a;
+        --shadow: 0 30px 60px rgba(19, 12, 0, 0.18);
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #14110c;
+        --ink: #f7f1e6;
+        --muted: #c1b6a3;
+        --card: #1f1912;
+        --stroke: #3a2f22;
+        --wcu: #ff8357;
+        --alt: #3fd0b2;
+        --accent: #f3c46d;
+        --shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        overflow-x: hidden;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -2;
+      }
+
+      body::before {
+        background:
+          radial-gradient(650px 420px at 8% 8%, rgba(216, 87, 42, 0.22), transparent 60%),
+          radial-gradient(520px 380px at 90% 12%, rgba(15, 127, 109, 0.22), transparent 60%),
+          radial-gradient(700px 520px at 50% 95%, rgba(241, 185, 58, 0.28), transparent 60%);
+      }
+
+      body::after {
+        background-image: linear-gradient(135deg, rgba(25, 20, 12, 0.04) 0%, rgba(25, 20, 12, 0.02) 32%, transparent 33%, transparent 66%, rgba(25, 20, 12, 0.03) 67%, rgba(25, 20, 12, 0.02) 100%);
+        background-size: 220px 220px;
+        z-index: -3;
+      }
+
+      :root[data-theme="dark"] body::before {
+        background:
+          radial-gradient(650px 420px at 8% 8%, rgba(216, 87, 42, 0.18), transparent 60%),
+          radial-gradient(520px 380px at 90% 12%, rgba(15, 127, 109, 0.18), transparent 60%),
+          radial-gradient(700px 520px at 50% 95%, rgba(241, 185, 58, 0.22), transparent 60%);
+      }
+
+      :root[data-theme="dark"] body::after {
+        background-image: linear-gradient(135deg, rgba(248, 242, 232, 0.05) 0%, rgba(248, 242, 232, 0.02) 32%, transparent 33%, transparent 66%, rgba(248, 242, 232, 0.04) 67%, rgba(248, 242, 232, 0.02) 100%);
+      }
+
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 48px 24px 72px;
+        display: grid;
+        gap: 32px;
+      }
+
+      .hero {
+        display: grid;
+        gap: 16px;
+        animation: rise 0.8s ease both;
+      }
+
+      .hero-top {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .eyebrow {
+        font-family: "IBM Plex Mono", "Courier New", monospace;
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Fraunces", "Georgia", serif;
+        font-size: clamp(34px, 6vw, 64px);
+        line-height: 1.05;
+        text-align: center;
+      }
+
+      .theme-toggle {
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.85);
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.12);
+      }
+
+      .theme-toggle[aria-pressed="true"] {
+        background: rgba(15, 127, 109, 0.18);
+        color: var(--alt);
+        border-color: rgba(15, 127, 109, 0.4);
+      }
+
+      .lead {
+        font-size: clamp(16px, 2.6vw, 20px);
+        color: var(--muted);
+        max-width: 720px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .title-main,
+      .title-compare {
+        display: block;
+      }
+
+      .title-main {
+        white-space: nowrap;
+      }
+
+      .title-compare {
+        margin-top: 6px;
+        font-size: clamp(24px, 4.4vw, 48px);
+      }
+
+      .compare-card {
+        background: var(--card);
+        border: 1px solid var(--stroke);
+        border-radius: 24px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        display: grid;
+        gap: 16px;
+        animation: rise 0.9s ease 0.08s both;
+      }
+
+      .compare-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .toolbar-cluster {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .toolbar-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .toolbar-group--select {
+        display: grid;
+        gap: 6px;
+        justify-items: end;
+      }
+
+      .toolbar-group--select .control-select {
+        width: min(320px, 100%);
+      }
+
+      .toolbar-group--select .control-label {
+        text-align: right;
+      }
+
+      .layout-toggle {
+        display: inline-flex;
+        gap: 8px;
+        padding: 6px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      .layout-button {
+        border: none;
+        background: transparent;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+        color: var(--muted);
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .layout-button[aria-pressed="true"] {
+        background: rgba(241, 185, 58, 0.35);
+        color: var(--ink);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        background: rgba(27, 26, 21, 0.08);
+      }
+
+      .pill--wcu {
+        background: rgba(216, 87, 42, 0.16);
+        color: var(--wcu);
+      }
+
+      .pill--alt {
+        background: rgba(15, 127, 109, 0.16);
+        color: var(--alt);
+      }
+
+      .compare-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .compare-grid.is-stacked {
+        grid-template-columns: 1fr;
+      }
+
+      .compare-card[data-layout="swipe"] .compare-grid {
+        display: none;
+      }
+
+      .compare-card[data-device="mobile"] .compare-frame,
+      .compare-card[data-device="mobile"] .compare-swipe-frame {
+        aspect-ratio: 9 / 16;
+      }
+
+      .compare-panel {
+        display: grid;
+        gap: 12px;
+      }
+
+      .panel-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .panel-caption {
+        font-family: "IBM Plex Mono", "Courier New", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+      }
+
+      .compare-frame {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #0d0c0b;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        aspect-ratio: 14 / 9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .compare-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .compare-swipe {
+        display: none;
+        gap: 12px;
+      }
+
+      .compare-card[data-layout="swipe"] .compare-swipe {
+        display: grid;
+      }
+
+      .compare-swipe-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .compare-swipe-frame {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #0d0c0b;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        aspect-ratio: 14 / 9;
+        --split: 50%;
+      }
+
+      .compare-swipe-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .compare-swipe-overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        overflow: hidden;
+        -webkit-clip-path: inset(0 calc(100% - var(--split)) 0 0);
+        clip-path: inset(0 calc(100% - var(--split)) 0 0);
+      }
+
+      .compare-swipe-range {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: ew-resize;
+      }
+
+      .compare-swipe-handle {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--split);
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+
+      .compare-swipe-handle::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 3px solid #fff2d2;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      }
+
+      .compare-swipe-handle::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        transform: translateX(-50%);
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+      }
+
+      .method-note {
+        margin: 0 auto;
+        max-width: 820px;
+        border-radius: 16px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.65);
+        padding: 12px 16px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .method-note summary {
+        cursor: pointer;
+        list-style: none;
+        font-family: "IBM Plex Mono", "Courier New", monospace;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .method-note summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .method-note p {
+        margin: 8px 0 0;
+        line-height: 1.5;
+      }
+
+      .control-label {
+        font-family: "IBM Plex Mono", "Courier New", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: left;
+      }
+
+      .control-select {
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.9);
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-weight: 600;
+        width: 100%;
+        font-size: 16px;
+      }
+
+      :root[data-theme="dark"] .layout-toggle {
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(16, 13, 10, 0.85);
+      }
+
+      :root[data-theme="dark"] .layout-button {
+        color: #c9bfac;
+      }
+
+      :root[data-theme="dark"] .layout-button[aria-pressed="true"] {
+        background: rgba(241, 185, 58, 0.2);
+        color: var(--ink);
+      }
+
+      :root[data-theme="dark"] .theme-toggle {
+        background: rgba(18, 14, 10, 0.9);
+        border-color: rgba(255, 255, 255, 0.16);
+        color: var(--ink);
+      }
+
+      :root[data-theme="dark"] .control-select {
+        background: rgba(18, 14, 10, 0.85);
+        color: var(--ink);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      :root[data-theme="dark"] .panel-caption,
+      :root[data-theme="dark"] .control-label {
+        color: #e0d6c6;
+      }
+
+      :root[data-theme="dark"] .method-note {
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(12, 10, 8, 0.6);
+        color: #d8cebd;
+      }
+
+      :root[data-theme="dark"] .method-note summary {
+        color: #d8cebd;
+      }
+
+      .note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 960px) {
+        .compare-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .toolbar-group--select {
+          width: 100%;
+          justify-items: start;
+        }
+
+        .toolbar-group--select .control-label {
+          text-align: left;
+        }
+      }
+
+      @media (max-width: 720px) {
+        main {
+          padding: 32px 18px 56px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div class="hero-top">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+            Dark mode
+          </button>
+        </div>
+        <h1>
+          <span class="title-main">Chess Federation Website Comparison</span>
+          <span class="title-compare">
+            <span class="title-left">&#x1F3F4;&#xE0067;&#xE0062;&#xE0077;&#xE006C;&#xE0073;&#xE007F; Wales</span>
+            vs <span id="altTitle">🇦🇱 Albania</span>
+          </span>
+        </h1>
+        <p class="lead">
+          Compare the WCU website with other chess federation homepages using the same viewfinder
+          window. Pick a country, then switch desktop or mobile and swipe or switch layouts to judge
+          the feel side by side.
+        </p>
+      </header>
+
+      <section class="compare-card" data-layout="swipe">
+        <div class="compare-toolbar">
+          <div class="toolbar-cluster">
+            <div class="toolbar-group">
+              <span class="panel-caption">Layout</span>
+              <div class="layout-toggle" role="group" aria-label="Layout">
+                <button class="layout-button" id="layoutSwipe" type="button" aria-pressed="true">
+                  Swipe
+                </button>
+                <button class="layout-button" id="layoutStacked" type="button" aria-pressed="false">
+                  Stacked
+                </button>
+                <button class="layout-button" id="layoutSide" type="button" aria-pressed="false">
+                  Side by side
+                </button>
+              </div>
+            </div>
+            <div class="toolbar-group">
+              <span class="panel-caption">Device</span>
+              <div class="layout-toggle" role="group" aria-label="Device">
+                <button class="layout-button" id="deviceDesktop" type="button" aria-pressed="true">
+                  Desktop
+                </button>
+                <button class="layout-button" id="deviceMobile" type="button" aria-pressed="false">
+                  Mobile
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="toolbar-group toolbar-group--select">
+            <label class="control-label" for="altSelect">Federation</label>
+            <select class="control-select" id="altSelect"></select>
+          </div>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-panel">
+            <div class="panel-top">
+              <span class="pill pill--wcu">
+                &#x1F3F4;&#xE0067;&#xE0062;&#xE0077;&#xE006C;&#xE0073;&#xE007F; WCU
+              </span>
+              <span class="panel-caption" id="wcuCaption">Desktop viewfinder</span>
+            </div>
+            <div class="compare-frame">
+              <img
+                class="compare-img"
+                id="wcuImage"
+                src="fide_federations_out/screenshots/158_c934_wales-welsh-chess-union_viewfinder.png"
+                data-mobile-src="fide_federations_out/screenshots/158_c934_wales-welsh-chess-union_mobile_viewfinder.png"
+                alt="WCU website viewfinder"
+              />
+            </div>
+          </div>
+          <div class="compare-panel">
+            <div class="panel-top">
+              <span class="pill pill--alt"><span id="altLabel">🇦🇱 Albania Chess Federation</span></span>
+              <span class="panel-caption" id="altCaption">Desktop viewfinder</span>
+            </div>
+            <div class="compare-frame">
+              <img
+                class="compare-img"
+                id="altImage"
+                src="fide_federations_out/screenshots/03_c779_albania-albania-chess-federation_viewfinder.png"
+                alt="Albania chess federation website viewfinder"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="compare-swipe">
+          <div class="compare-swipe-top">
+            <span class="pill pill--wcu">
+              &#x1F3F4;&#xE0067;&#xE0062;&#xE0077;&#xE006C;&#xE0073;&#xE007F; WCU
+            </span>
+            <span class="pill pill--alt"><span id="altLabelSwipe">🇦🇱 Albania Chess Federation</span></span>
+          </div>
+          <div class="compare-swipe-frame" id="swipeFrame">
+            <img
+              class="compare-swipe-img"
+              id="altImageSwipe"
+              src="fide_federations_out/screenshots/03_c779_albania-albania-chess-federation_viewfinder.png"
+              alt="Albania chess federation website viewfinder"
+            />
+            <div class="compare-swipe-overlay">
+              <img
+                class="compare-swipe-img"
+                id="wcuImageSwipe"
+                src="fide_federations_out/screenshots/158_c934_wales-welsh-chess-union_viewfinder.png"
+                data-mobile-src="fide_federations_out/screenshots/158_c934_wales-welsh-chess-union_mobile_viewfinder.png"
+                alt="WCU website viewfinder"
+              />
+            </div>
+            <input
+              class="compare-swipe-range"
+              id="swipeRange"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Swipe comparison slider"
+            />
+            <div class="compare-swipe-handle" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <details class="method-note">
+        <summary>Method &amp; caveats</summary>
+        <p>
+          Screenshots use a fixed viewfinder size (desktop or mobile) taken on Jan 22 2026. Cookie
+          banners, anti-bot gates, and regional differences can change what is visible, so
+          comparisons reflect that capture moment.
+        </p>
+      </details>
+
+    </main>
+
+    <script src="alternatives.js"></script>
+    <script>
+      const alternatives = Array.isArray(window.ALTERNATIVES) ? window.ALTERNATIVES : [];
+      const COUNTRY_META = {
+        "Albania": { flag: "🇦🇱", continent: "Europe" },
+        "Algeria": { flag: "🇩🇿", continent: "Africa" },
+        "Andorra": { flag: "🇦🇩", continent: "Europe" },
+        "Angola": { flag: "🇦🇴", continent: "Africa" },
+        "Argentina": { flag: "🇦🇷", continent: "South America" },
+        "Armenia": { flag: "🇦🇲", continent: "Europe" },
+        "Australia": { flag: "🇦🇺", continent: "Oceania" },
+        "Austria": { flag: "🇦🇹", continent: "Europe" },
+        "Bangladesh": { flag: "🇧🇩", continent: "Asia" },
+        "Barbados": { flag: "🇧🇧", continent: "North America" },
+        "Belarus": { flag: "🇧🇾", continent: "Europe" },
+        "Belgium": { flag: "🇧🇪", continent: "Europe" },
+        "Belize": { flag: "🇧🇿", continent: "North America" },
+        "Bermuda": { flag: "🇧🇲", continent: "North America" },
+        "Bosnia and Herzegovina": { flag: "🇧🇦", continent: "Europe" },
+        "Brazil": { flag: "🇧🇷", continent: "South America" },
+        "Bulgaria": { flag: "🇧🇬", continent: "Europe" },
+        "Burkina Faso": { flag: "🇧🇫", continent: "Africa" },
+        "Cameroon": { flag: "🇨🇲", continent: "Africa" },
+        "Canada": { flag: "🇨🇦", continent: "North America" },
+        "Cape Verde": { flag: "🇨🇻", continent: "Africa" },
+        "Chinese Taipei": { flag: "🇹🇼", continent: "Asia" },
+        "Colombia": { flag: "🇨🇴", continent: "South America" },
+        "Costa Rica": { flag: "🇨🇷", continent: "North America" },
+        "Croatia": { flag: "🇭🇷", continent: "Europe" },
+        "Cyprus": { flag: "🇨🇾", continent: "Europe" },
+        "Czech Republic": { flag: "🇨🇿", continent: "Europe" },
+        "Denmark": { flag: "🇩🇰", continent: "Europe" },
+        "England": { flag: "\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f", continent: "Europe" },
+        "Equatorial Guinea": { flag: "🇬🇶", continent: "Africa" },
+        "Estonia": { flag: "🇪🇪", continent: "Europe" },
+        "Faroe Islands": { flag: "🇫🇴", continent: "Europe" },
+        "Finland": { flag: "🇫🇮", continent: "Europe" },
+        "France": { flag: "🇫🇷", continent: "Europe" },
+        "Georgia": { flag: "🇬🇪", continent: "Europe" },
+        "Germany": { flag: "🇩🇪", continent: "Europe" },
+        "Greece": { flag: "🇬🇷", continent: "Europe" },
+        "Guernsey": { flag: "🇬🇬", continent: "Europe" },
+        "Guyana": { flag: "🇬🇾", continent: "South America" },
+        "Hong Kong, China": { flag: "🇭🇰", continent: "Asia" },
+        "Hungary": { flag: "🇭🇺", continent: "Europe" },
+        "Iceland": { flag: "🇮🇸", continent: "Europe" },
+        "India": { flag: "🇮🇳", continent: "Asia" },
+        "Iran": { flag: "🇮🇷", continent: "Asia" },
+        "Ireland": { flag: "🇮🇪", continent: "Europe" },
+        "Israel": { flag: "🇮🇱", continent: "Asia" },
+        "Italy": { flag: "🇮🇹", continent: "Europe" },
+        "Jamaica": { flag: "🇯🇲", continent: "North America" },
+        "Japan": { flag: "🇯🇵", continent: "Asia" },
+        "Jersey": { flag: "🇯🇪", continent: "Europe" },
+        "Jordan": { flag: "🇯🇴", continent: "Asia" },
+        "Kazakhstan": { flag: "🇰🇿", continent: "Asia" },
+        "Kosovo": { flag: "🇽🇰", continent: "Europe" },
+        "Latvia": { flag: "🇱🇻", continent: "Europe" },
+        "Lebanon": { flag: "🇱🇧", continent: "Asia" },
+        "Liechtenstein": { flag: "🇱🇮", continent: "Europe" },
+        "Lithuania": { flag: "🇱🇹", continent: "Europe" },
+        "Luxembourg": { flag: "🇱🇺", continent: "Europe" },
+        "Malaysia": { flag: "🇲🇾", continent: "Asia" },
+        "Malta": { flag: "🇲🇹", continent: "Europe" },
+        "Mauritania": { flag: "🇲🇷", continent: "Africa" },
+        "Moldova": { flag: "🇲🇩", continent: "Europe" },
+        "Monaco": { flag: "🇲🇨", continent: "Europe" },
+        "Mongolia": { flag: "🇲🇳", continent: "Asia" },
+        "Montenegro": { flag: "🇲🇪", continent: "Europe" },
+        "Namibia": { flag: "🇳🇦", continent: "Africa" },
+        "Nepal": { flag: "🇳🇵", continent: "Asia" },
+        "Netherlands": { flag: "🇳🇱", continent: "Europe" },
+        "New Zealand": { flag: "🇳🇿", continent: "Oceania" },
+        "Nicaragua": { flag: "🇳🇮", continent: "North America" },
+        "Niger": { flag: "🇳🇪", continent: "Africa" },
+        "North Macedonia": { flag: "🇲🇰", continent: "Europe" },
+        "Norway": { flag: "🇳🇴", continent: "Europe" },
+        "Palau": { flag: "🇵🇼", continent: "Oceania" },
+        "Panama": { flag: "🇵🇦", continent: "North America" },
+        "Papua New Guinea": { flag: "🇵🇬", continent: "Oceania" },
+        "Paraguay": { flag: "🇵🇾", continent: "South America" },
+        "Peru": { flag: "🇵🇪", continent: "South America" },
+        "Poland": { flag: "🇵🇱", continent: "Europe" },
+        "Portugal": { flag: "🇵🇹", continent: "Europe" },
+        "Puerto Rico": { flag: "🇵🇷", continent: "North America" },
+        "Qatar": { flag: "🇶🇦", continent: "Asia" },
+        "Romania": { flag: "🇷🇴", continent: "Europe" },
+        "Russia": { flag: "🇷🇺", continent: "Europe" },
+        "San Marino": { flag: "🇸🇲", continent: "Europe" },
+        "Scotland": { flag: "\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc73\udb40\udc63\udb40\udc74\udb40\udc7f", continent: "Europe" },
+        "Senegal": { flag: "🇸🇳", continent: "Africa" },
+        "Serbia": { flag: "🇷🇸", continent: "Europe" },
+        "Singapore": { flag: "🇸🇬", continent: "Asia" },
+        "Slovakia": { flag: "🇸🇰", continent: "Europe" },
+        "Slovenia": { flag: "🇸🇮", continent: "Europe" },
+        "South Africa": { flag: "🇿🇦", continent: "Africa" },
+        "South Korea": { flag: "🇰🇷", continent: "Asia" },
+        "Spain": { flag: "🇪🇸", continent: "Europe" },
+        "Sri Lanka": { flag: "🇱🇰", continent: "Asia" },
+        "Suriname": { flag: "🇸🇷", continent: "South America" },
+        "Sweden": { flag: "🇸🇪", continent: "Europe" },
+        "Switzerland": { flag: "🇨🇭", continent: "Europe" },
+        "Tajikistan": { flag: "🇹🇯", continent: "Asia" },
+        "Trinidad and Tobago": { flag: "🇹🇹", continent: "North America" },
+        "Turkiye": { flag: "🇹🇷", continent: "Europe" },
+        "Uganda": { flag: "🇺🇬", continent: "Africa" },
+        "Ukraine": { flag: "🇺🇦", continent: "Europe" },
+        "United Arab Emirates": { flag: "🇦🇪", continent: "Asia" },
+        "United States of America": { flag: "🇺🇸", continent: "North America" },
+        "Uruguay": { flag: "🇺🇾", continent: "South America" },
+        "Uzbekistan": { flag: "🇺🇿", continent: "Asia" },
+        "Vietnam": { flag: "🇻🇳", continent: "Asia" },
+        "Wales": { flag: "\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc77\udb40\udc6c\udb40\udc73\udb40\udc7f", continent: "Europe" },
+      };
+
+      const titleLeft =
+        COUNTRY_META.Wales && COUNTRY_META.Wales.flag
+          ? `${COUNTRY_META.Wales.flag} Wales`
+          : "Wales";
+
+      const compareCard = document.querySelector(".compare-card");
+      const compareGrid = document.querySelector(".compare-grid");
+      const swipeFrame = document.getElementById("swipeFrame");
+      const swipeRange = document.getElementById("swipeRange");
+      const wcuImage = document.getElementById("wcuImage");
+      const wcuImageSwipe = document.getElementById("wcuImageSwipe");
+      const altImage = document.getElementById("altImage");
+      const altImageSwipe = document.getElementById("altImageSwipe");
+      const altTitle = document.getElementById("altTitle");
+      const altLabel = document.getElementById("altLabel");
+      const altLabelSwipe = document.getElementById("altLabelSwipe");
+      const altSelect = document.getElementById("altSelect");
+      const wcuCaption = document.getElementById("wcuCaption");
+      const altCaption = document.getElementById("altCaption");
+      const themeToggle = document.getElementById("themeToggle");
+      const layoutSide = document.getElementById("layoutSide");
+      const layoutStacked = document.getElementById("layoutStacked");
+      const layoutSwipe = document.getElementById("layoutSwipe");
+      const deviceDesktop = document.getElementById("deviceDesktop");
+      const deviceMobile = document.getElementById("deviceMobile");
+      const wcuDesktopSrc = wcuImage ? wcuImage.getAttribute("src") : "";
+      const wcuMobileSrc = wcuImage ? wcuImage.dataset.mobileSrc || "" : "";
+
+      const splitName = (name) => {
+        const safeName = String(name || "Unknown");
+        const parts = safeName
+          .split(" / ")
+          .map((part) => part.trim())
+          .filter(Boolean);
+        if (parts.length >= 2) {
+          return {
+            country: parts[0],
+            federation: parts.slice(1).join(" / "),
+          };
+        }
+        return { country: safeName, federation: safeName };
+      };
+
+      const enrichedAlternatives = alternatives.map((alternative, id) => {
+        const { country, federation } = splitName(alternative.name);
+        const meta = COUNTRY_META[country] || {};
+        const rawContinent = alternative.continent ? String(alternative.continent).trim() : "";
+        const mobileImage =
+          alternative.mobileImage || alternative.mobile_image || alternative.mobile || "";
+        return {
+          ...alternative,
+          id,
+          country,
+          federation,
+          flag: meta.flag || "",
+          continent: meta.continent || rawContinent || "Unknown",
+          mobileImage,
+        };
+      });
+
+      const sortedAlternatives = [...enrichedAlternatives].sort((a, b) =>
+        a.country.localeCompare(b.country)
+      );
+
+      let currentAltId = sortedAlternatives.length ? sortedAlternatives[0].id : null;
+      let currentAlternative = null;
+      let currentDevice = "desktop";
+
+      const setImageWithFallback = (img, primarySrc, fallbackSrc, altText, onFallback) => {
+        if (!img) {
+          return;
+        }
+        img.onerror = null;
+        const nextSrc = primarySrc || fallbackSrc || "";
+        img.src = nextSrc;
+        img.alt = altText;
+        if (!primarySrc && fallbackSrc && onFallback) {
+          onFallback();
+        }
+        if (primarySrc && fallbackSrc && primarySrc !== fallbackSrc) {
+          img.onerror = () => {
+            img.onerror = null;
+            img.src = fallbackSrc;
+            if (onFallback) {
+              onFallback();
+            }
+          };
+        }
+      };
+
+      const applyDeviceToImages = () => {
+        const deviceLabel = currentDevice === "mobile" ? "mobile viewfinder" : "desktop viewfinder";
+        const getCaptionText = (hasMobile, usedFallback) => {
+          if (currentDevice !== "mobile") {
+            return "Desktop viewfinder";
+          }
+          if (!hasMobile || usedFallback) {
+            return "Mobile viewfinder unavailable (showing desktop)";
+          }
+          return "Mobile viewfinder";
+        };
+
+        const wcuHasMobile = Boolean(wcuMobileSrc);
+        if (wcuCaption) {
+          wcuCaption.textContent = getCaptionText(wcuHasMobile, false);
+        }
+        let wcuFallbackUsed = false;
+        const markWcuFallback = () => {
+          if (wcuFallbackUsed) {
+            return;
+          }
+          wcuFallbackUsed = true;
+          if (wcuCaption) {
+            wcuCaption.textContent = getCaptionText(wcuHasMobile, true);
+          }
+        };
+
+        const wcuPrimary =
+          currentDevice === "mobile" && wcuMobileSrc ? wcuMobileSrc : wcuDesktopSrc;
+        setImageWithFallback(
+          wcuImage,
+          wcuPrimary,
+          wcuDesktopSrc,
+          `WCU website ${deviceLabel}`,
+          markWcuFallback
+        );
+        setImageWithFallback(
+          wcuImageSwipe,
+          wcuPrimary,
+          wcuDesktopSrc,
+          `WCU website ${deviceLabel}`,
+          markWcuFallback
+        );
+
+        if (!currentAlternative) {
+          return;
+        }
+        const altDesktop = currentAlternative.image || "";
+        const altMobile = currentAlternative.mobileImage || "";
+        const altPrimary = currentDevice === "mobile" && altMobile ? altMobile : altDesktop;
+        const altHasMobile = Boolean(altMobile);
+        if (altCaption) {
+          altCaption.textContent = getCaptionText(altHasMobile, false);
+        }
+        let altFallbackUsed = false;
+        const markAltFallback = () => {
+          if (altFallbackUsed) {
+            return;
+          }
+          altFallbackUsed = true;
+          if (altCaption) {
+            altCaption.textContent = getCaptionText(altHasMobile, true);
+          }
+        };
+        setImageWithFallback(
+          altImage,
+          altPrimary,
+          altDesktop,
+          `${currentAlternative.federation} website ${deviceLabel}`,
+          markAltFallback
+        );
+        setImageWithFallback(
+          altImageSwipe,
+          altPrimary,
+          altDesktop,
+          `${currentAlternative.federation} website ${deviceLabel}`,
+          markAltFallback
+        );
+      };
+
+      const setLayout = (layout) => {
+        if (!compareGrid) {
+          return;
+        }
+        const isStacked = layout === "stacked";
+        compareGrid.classList.toggle("is-stacked", isStacked);
+        if (compareCard) {
+          compareCard.dataset.layout = layout;
+        }
+        if (layoutSide) {
+          layoutSide.setAttribute("aria-pressed", layout === "side" ? "true" : "false");
+        }
+        if (layoutStacked) {
+          layoutStacked.setAttribute("aria-pressed", layout === "stacked" ? "true" : "false");
+        }
+        if (layoutSwipe) {
+          layoutSwipe.setAttribute("aria-pressed", layout === "swipe" ? "true" : "false");
+        }
+        try {
+          window.localStorage.setItem("wcuLayout", layout);
+        } catch (error) {
+          // Ignore storage errors.
+        }
+      };
+
+      const setDevice = (device) => {
+        const nextDevice = device === "mobile" ? "mobile" : "desktop";
+        currentDevice = nextDevice;
+        if (compareCard) {
+          compareCard.dataset.device = nextDevice;
+        }
+        if (deviceDesktop) {
+          deviceDesktop.setAttribute("aria-pressed", nextDevice === "desktop" ? "true" : "false");
+        }
+        if (deviceMobile) {
+          deviceMobile.setAttribute("aria-pressed", nextDevice === "mobile" ? "true" : "false");
+        }
+        applyDeviceToImages();
+        try {
+          window.localStorage.setItem("wcuDevice", nextDevice);
+        } catch (error) {
+          // Ignore storage errors.
+        }
+      };
+
+      const setSplit = (value) => {
+        if (!swipeFrame) {
+          return;
+        }
+        swipeFrame.style.setProperty("--split", `${value}%`);
+      };
+
+      const setEmptyState = () => {
+        if (altTitle) {
+          altTitle.textContent = "No alternatives loaded";
+        }
+        if (altLabel) {
+          altLabel.textContent = "No alternatives loaded";
+        }
+        if (altLabelSwipe) {
+          altLabelSwipe.textContent = "No alternatives loaded";
+        }
+        if (altSelect) {
+          altSelect.textContent = "";
+          altSelect.disabled = true;
+        }
+        currentAlternative = null;
+        document.title = `Chess Federation Website Comparison: ${titleLeft} vs No alternatives loaded`;
+      };
+
+      const setAlternativeById = (altId) => {
+        const alternative = enrichedAlternatives[altId];
+        if (!alternative) {
+          return;
+        }
+        const federation = alternative.federation;
+        const flag = alternative.flag ? `${alternative.flag} ` : "";
+        const titleText = `${flag}${alternative.country}`;
+        const labelText = `${flag}${federation}`;
+
+        currentAlternative = alternative;
+        if (altTitle) {
+          altTitle.textContent = titleText;
+        }
+        if (altLabel) {
+          altLabel.textContent = labelText;
+        }
+        if (altLabelSwipe) {
+          altLabelSwipe.textContent = labelText;
+        }
+        document.title = `Chess Federation Website Comparison: ${titleLeft} vs ${titleText}`;
+        currentAltId = alternative.id;
+        if (altSelect) {
+          altSelect.value = String(alternative.id);
+        }
+        applyDeviceToImages();
+      };
+
+      const renderSelect = () => {
+        if (!altSelect) {
+          return;
+        }
+        altSelect.textContent = "";
+        sortedAlternatives.forEach((alternative) => {
+          const option = document.createElement("option");
+          option.value = String(alternative.id);
+          option.textContent = alternative.flag
+            ? `${alternative.flag} ${alternative.country}`
+            : alternative.country;
+          altSelect.appendChild(option);
+        });
+        altSelect.disabled = !sortedAlternatives.length;
+        if (currentAltId !== null) {
+          altSelect.value = String(currentAltId);
+        }
+      };
+
+      const setTheme = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        if (themeToggle) {
+          themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+          themeToggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+        }
+        try {
+          window.localStorage.setItem("wcuTheme", theme);
+        } catch (error) {
+          // Ignore storage errors.
+        }
+      };
+
+      const getInitialTheme = () => {
+        try {
+          const saved = window.localStorage.getItem("wcuTheme");
+          if (saved) {
+            return saved;
+          }
+        } catch (error) {
+          // Ignore storage errors.
+        }
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      };
+
+      const getInitialDevice = () => {
+        try {
+          const saved = window.localStorage.getItem("wcuDevice");
+          if (saved) {
+            return saved;
+          }
+        } catch (error) {
+          // Ignore storage errors.
+        }
+        const prefersMobile =
+          window.matchMedia &&
+          window.matchMedia("(max-width: 820px), (pointer: coarse)").matches;
+        return prefersMobile ? "mobile" : "desktop";
+      };
+
+      const savedLayout = (() => {
+        try {
+          return window.localStorage.getItem("wcuLayout");
+        } catch (error) {
+          return null;
+        }
+      })();
+      setLayout(
+        savedLayout === "side" || savedLayout === "stacked" || savedLayout === "swipe"
+          ? savedLayout
+          : "swipe"
+      );
+      setTheme(getInitialTheme());
+      setDevice(getInitialDevice());
+      if (sortedAlternatives.length) {
+        renderSelect();
+        if (currentAltId !== null) {
+          setAlternativeById(currentAltId);
+        }
+      } else {
+        setEmptyState();
+      }
+
+      if (altSelect) {
+        altSelect.addEventListener("change", (event) => {
+          setAlternativeById(Number(event.target.value));
+        });
+      }
+      if (layoutSide) {
+        layoutSide.addEventListener("click", () => setLayout("side"));
+      }
+      if (layoutStacked) {
+        layoutStacked.addEventListener("click", () => setLayout("stacked"));
+      }
+      if (layoutSwipe) {
+        layoutSwipe.addEventListener("click", () => setLayout("swipe"));
+      }
+      if (deviceDesktop) {
+        deviceDesktop.addEventListener("click", () => setDevice("desktop"));
+      }
+      if (deviceMobile) {
+        deviceMobile.addEventListener("click", () => setDevice("mobile"));
+      }
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          setTheme(nextTheme);
+        });
+      }
+      if (swipeRange) {
+        swipeRange.addEventListener("input", (event) => {
+          setSplit(event.target.value);
+        });
+        setSplit(swipeRange.value);
+      }
+    </script>
+  </body>
+</html>
